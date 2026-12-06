@@ -1,0 +1,86 @@
+/* =====================================================
+   news-blocks.css - Giao diện khối nội dung bài tin tức
+   Dùng chung cho trang Admin (soạn bài) và trang Tin tức (đọc bài)
+   ===================================================== */
+
+/* ---------- Lưới ảnh: tự sắp xếp theo số ảnh (chia 6 cột) ---------- */
+.nb-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr); /* 6 cột nhỏ để chia linh hoạt */
+  gap: 8px;
+  margin: 14px 0;
+}
+.nb-grid > * { grid-column: span 2; }                  /* mặc định: 3 ảnh/hàng (6 ảnh trở lên) */
+.nb-grid[data-n="1"] > * { grid-column: span 6; }      /* 1 ảnh: ảnh lớn full chiều rộng */
+.nb-grid[data-n="2"] > *,
+.nb-grid[data-n="4"] > * { grid-column: span 3; }      /* 2 ảnh: 2 cột; 4 ảnh: lưới 2x2 */
+.nb-grid[data-n="3"] > * { grid-column: span 3; }      /* 3 ảnh: ảnh đầu lớn, 2 ảnh nhỏ bên dưới */
+.nb-grid[data-n="3"] > *:first-child { grid-column: span 6; }
+.nb-grid[data-n="5"] > * { grid-column: span 2; }      /* 5 ảnh: hàng trên 2 ảnh, hàng dưới 3 ảnh */
+.nb-grid[data-n="5"] > *:nth-child(-n+2) { grid-column: span 3; }
+
+/* Ảnh trong lưới: bo góc, cắt cho đều khung */
+.nb-grid img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+  object-fit: cover;
+  aspect-ratio: 4 / 3;
+}
+.nb-grid[data-n="1"] img { aspect-ratio: auto; }        /* ảnh đơn: giữ nguyên tỉ lệ gốc */
+.nb-grid[data-n="3"] > *:first-child img { aspect-ratio: 16 / 9; }
+
+/* Điện thoại: tối đa 2 ảnh/hàng */
+@media (max-width: 600px) {
+  .nb-grid[data-n] > *,
+  .nb-grid[data-n="5"] > *:nth-child(-n+2) { grid-column: span 3; }
+  .nb-grid[data-n="1"] > *,
+  .nb-grid[data-n="3"] > *:first-child { grid-column: span 6; }
+}
+
+/* ---------- Giao diện soạn khối trong Admin ---------- */
+.nb-title { margin: 18px 0 8px; font-size: 15px; }
+.nb-block {
+  border: 1px solid #d9e2dc;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  background: #fff;
+}
+.nb-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.nb-label { font-weight: 600; font-size: 14px; }
+.nb-tools { display: flex; gap: 4px; }
+.nb-tools button,
+.nb-cell-tools button,
+.nb-add button {
+  border: 1px solid #cfd8d2;
+  background: #f4f7f5;
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+  font: inherit;
+}
+.nb-tools button:disabled,
+.nb-cell-tools button:disabled { opacity: .35; cursor: default; }
+.nb-text { width: 100%; box-sizing: border-box; }
+.nb-add { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 14px; }
+
+/* Ô ảnh trong admin: có thanh nút nhỏ ở góc */
+.nb-cell { position: relative; }
+.nb-cell-tools {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  gap: 3px;
+}
+.nb-cell-tools button { padding: 2px 7px; background: rgba(255,255,255,.92); }
+
+/* ---------- Hiển thị chữ trong bài ở trang Tin tức ---------- */
+.tin-noi-dung p { margin: 0 0 12px; line-height: 1.7; }

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Giới thiệu - Mangreen</title>
+
+  <!-- CSS chung của web (file bạn đã có) -->
+  <link rel="stylesheet" href="style.css">
+  <!-- CSS riêng cho trang Giới thiệu -->
+  <link rel="stylesheet" href="about.css">
+</head>
+<body>
+
+  <!-- ====== DÁN HEADER / MENU CỦA BẠN VÀO ĐÂY (giống các trang khác) ====== -->
+
+  <main class="about">
+
+    <!-- Phần 1: Về công ty -->
+    <section class="about-section" id="company">
+      <h2>Về công ty</h2>
+      <div class="blocks" id="company-blocks">
+        <p class="blocks-loading">Đang tải...</p>
+      </div>
+    </section>
+
+    <!-- Phần 2: Về sản phẩm -->
+    <section class="about-section" id="product">
+      <h2>Về sản phẩm</h2>
+      <div class="blocks" id="product-blocks">
+        <p class="blocks-loading">Đang tải...</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ====== DÁN FOOTER CỦA BẠN VÀO ĐÂY ====== -->
+
+  <!-- Khung xem ảnh phóng to (hiện khi bấm vào ảnh) -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lb-close" id="lb-close" aria-label="Đóng">✕</button>
+    <button class="lb-nav lb-prev" id="lb-prev" aria-label="Ảnh trước">‹</button>
+    <img id="lb-img" alt="">
+    <button class="lb-nav lb-next" id="lb-next" aria-label="Ảnh sau">›</button>
+    <div class="lb-count" id="lb-count"></div>
+  </div>
+
+  <!-- Thư viện Supabase, rồi file kết nối, rồi file của trang -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="about.js"></script>
+</body>
+</html>

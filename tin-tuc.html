@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <!-- Bảng mã để hiển thị đúng tiếng Việt -->
+  <meta charset="UTF-8">
+  <!-- Hiển thị vừa màn hình điện thoại -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Tiêu đề hiện trên tab trình duyệt -->
+  <title>Mangreen - Tin tức</title>
+  <!-- Font hỗ trợ đầy đủ dấu tiếng Việt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Giao diện chung của cả website -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Giao diện khối ảnh/chữ (dùng ở trang chi tiết, giữ lại cũng không sao) -->
+  <link rel="stylesheet" href="news-blocks.css">
+</head>
+<body>
+  <!-- Thanh liên hệ + menu (script.js tự vẽ vào đây) -->
+  <div id="site-header"></div>
+
+  <main>
+    <!-- Tiêu đề đầu trang -->
+    <section class="tieu-de-trang"><div class="khung">
+      <h1>Tin tức</h1>
+    </div></section>
+
+    <section class="khoi"><div class="khung">
+      <!-- Bố cục 2 cột: trái = danh sách bài, phải = bài viết nổi bật -->
+      <div class="tin-bo-cuc">
+        <!-- Cột trái: tin-tuc.js đổ danh sách bài vào đây -->
+        <div id="news-list"><p>Đang tải tin tức...</p></div>
+
+        <!-- Cột phải: khung bài viết nổi bật -->
+        <aside class="tin-ben">
+          <h2 class="tin-ben-tieu-de">Bài viết nổi bật</h2>
+          <div id="news-featured"></div>
+        </aside>
+      </div>
+    </div></section>
+  </main>
+
+  <!-- Footer (script.js tự vẽ vào đây) -->
+  <div id="site-footer"></div>
+
+  <!-- Thứ tự nạp script rất quan trọng, không được đổi chỗ -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="tin-tuc.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mangreen - Trang chủ</title>
+  <!-- Font hỗ trợ đầy đủ dấu tiếng Việt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Thanh liên hệ + menu (script.js tự vẽ) -->
+  <div id="site-header"></div>
+
+  <main>
+    <!-- Banner chạy 2 slide -->
+    <section class="hero">
+      <div class="khung">
+        <div class="slide">
+          <h1>Dùng bền hơn, bỏ ít rác hơn</h1>
+          <p>Những món đồ thường ngày được chọn kỹ để thay thế đồ dùng một lần.</p>
+          <a class="nut nut-vang" href="san-pham.html">Xem sản phẩm</a>
+        </div>
+        <div class="slide">
+          <h1>Cần mua số lượng lớn?</h1>
+          <p>Mangreen báo giá riêng cho doanh nghiệp, cửa hàng và quà tặng.</p>
+          <a class="nut nut-vang" href="lien-he.html">Liên hệ</a>
+        </div>
+      </div>
+    </section>
+    <div class="cham" id="cham"></div>
+
+    <!-- Về Mangreen -->
+    <section class="khoi">
+      <div class="khung">
+        <h2>Về Mangreen</h2>
+        <p class="mo-ta">Chúng tôi chọn từng sản phẩm để bạn dùng bền hơn và bỏ ít rác hơn mỗi ngày.</p>
+        <div class="so-lieu">
+          <div><strong>500</strong><span>khách hàng</span></div>
+          <div><strong>5</strong><span>sản phẩm</span></div>
+          <div><strong>24</strong><span>giờ phản hồi</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sản phẩm nổi bật (3 sản phẩm đầu, lấy từ trang Admin) -->
+    <section class="khoi xen">
+      <div class="khung">
+        <h2>Sản phẩm nổi bật</h2>
+        <div class="luoi" id="danh-sach-san-pham" data-gioi-han="3"></div>
+        <p style="margin-top:24px"><a class="nut nut-xanh" href="san-pham.html">Xem tất cả sản phẩm</a></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (script.js tự vẽ) -->
+  <div id="site-footer"></div>
+  <script src="script.js"></script>
+</body>
+</html>

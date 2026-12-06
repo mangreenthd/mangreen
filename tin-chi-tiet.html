@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Tiêu đề tạm, tin-chi-tiet.js sẽ đổi thành tên bài -->
+  <title>Mangreen - Chi tiết tin tức</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- Bắt buộc: giao diện khối ảnh (.nb-grid) của nội dung bài -->
+  <link rel="stylesheet" href="news-blocks.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="khoi"><div class="khung">
+      <div class="tin-bo-cuc">
+        <!-- Cột trái: nội dung đầy đủ của 1 bài -->
+        <div id="news-detail"><p>Đang tải bài viết...</p></div>
+
+        <!-- Cột phải: các bài khác -->
+        <aside class="tin-ben">
+          <h2 class="tin-ben-tieu-de">Bài viết nổi bật</h2>
+          <div id="news-featured"></div>
+        </aside>
+      </div>
+    </div></section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="tin-chi-tiet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

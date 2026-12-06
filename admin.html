@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mangreen - Admin</title>
+  <!-- Font hỗ trợ đầy đủ dấu tiếng Việt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Giao diện chung của cả website (phải giữ lại) -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Giao diện các thẻ trong trang admin (dùng cho tab Tin tức + Giới thiệu) -->
+  <link rel="stylesheet" href="admin-about.css">
+  <!-- Giao diện khối chữ/ảnh của bài tin tức -->
+  <link rel="stylesheet" href="news-blocks.css">
+</head>
+<body>
+  <!-- Thanh liên hệ + menu (script.js tự vẽ) -->
+  <div id="site-header"></div>
+
+  <main>
+    <section class="tieu-de-trang"><div class="khung">
+      <h1>Quản trị Mangreen</h1>
+      <p class="mo-ta">Thay đổi được lưu trong trình duyệt này và hiện ngay ở các trang còn lại.</p>
+    </div></section>
+
+    <section class="khoi"><div class="khung">
+
+      <!-- Thanh tab: bấm để chuyển giữa các mục quản lý -->
+      <div class="tab-thanh" id="tab-thanh">
+        <button class="tab dang-chon" data-tab="tab-san-pham">Sản phẩm</button>
+        <button class="tab" data-tab="tab-tin-tuc">Tin tức</button>
+        <!-- [MỚI] Nút tab Giới thiệu -->
+        <button class="tab" data-tab="tab-gioi-thieu">Giới thiệu</button>
+        <button class="tab" data-tab="tab-lien-he">Thông tin liên hệ</button>
+        <button class="tab" data-tab="tab-tin-nhan">Tin nhắn khách <span id="dem-tin-nhan" class="huy-hieu"></span></button>
+      </div>
+
+      <!-- TAB 1: Sản phẩm (thêm / sửa / xóa) -->
+      <div class="tab-noi-dung hien" id="tab-san-pham">
+        <form class="form" id="form-san-pham" data-nhan-them="Thêm sản phẩm">
+          <label>Tên sản phẩm <input name="ten" required></label>
+          <label>Giá (đồng) <input name="gia" type="number" min="0" required></label>
+          <label>Mô tả ngắn <input name="mota" required></label>
+          <label>Biểu tượng (emoji) <input name="icon" maxlength="4" placeholder="🌿"></label>
+          <div class="hang-nut">
+            <button class="nut nut-xanh" type="submit">Thêm sản phẩm</button>
+            <button class="nut nut-xam" type="button" data-huy hidden>Hủy sửa</button>
+          </div>
+        </form>
+        <h2 class="tieu-de-nho">Danh sách sản phẩm</h2>
+        <div id="admin-ds" class="ds-admin"></div>
+      </div>
+
+      <!-- TAB 2: Tin tức (admin-news.js tự vẽ form khối chữ/ảnh + danh sách bài vào đây) -->
+      <div class="tab-noi-dung" id="tab-tin-tuc">
+        <div id="tab-news"></div>
+      </div>
+
+      <!-- [MỚI] TAB: Giới thiệu (admin-about.js tự vẽ form + danh sách khối vào đây) -->
+      <div class="tab-noi-dung" id="tab-gioi-thieu">
+        <div id="tab-about"></div>
+      </div>
+
+      <!-- TAB 3: Thông tin liên hệ (hiện ở thanh trên cùng + trang Liên hệ) -->
+      <div class="tab-noi-dung" id="tab-lien-he">
+        <form class="form" id="form-thong-tin">
+          <label>Số điện thoại <input name="sdt"></label>
+          <label>Email <input name="email" type="email"></label>
+          <label>Link Zalo <input name="zalo" placeholder="https://zalo.me/..."></label>
+          <label>Link Facebook <input name="facebook" placeholder="https://facebook.com/..."></label>
+          <label>Địa chỉ <input name="diachi"></label>
+          <label>Giờ làm việc <input name="giolam" placeholder="8:00 - 17:30, Thứ 2 - Thứ 7"></label>
+          <button class="nut nut-xanh" type="submit">Lưu thông tin</button>
+          <p class="thong-bao" id="tb-thong-tin">Đã lưu.</p>
+        </form>
+      </div>
+
+      <!-- TAB 4: Tin nhắn khách gửi từ trang Liên hệ -->
+      <div class="tab-noi-dung" id="tab-tin-nhan">
+        <div id="admin-tin-nhan" class="ds-admin"></div>
+      </div>
+
+    </div></section>
+  </main>
+
+  <!-- Footer (script.js tự vẽ) -->
+  <div id="site-footer"></div>
+
+  <!-- Thứ tự nạp script rất quan trọng, không được đổi chỗ -->
+  <!-- 1. Thư viện Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- 2. Kết nối Supabase + hàm dùng chung (sb, escapeHtml, uploadImage, getBlocks...) -->
+  <script src="supabase.js"></script>
+  <!-- 3. Tab Tin tức kiểu khối -->
+  <script src="admin-news.js"></script>
+  <!-- [MỚI] 3b. Tab Giới thiệu kiểu khối -->
+  <script src="admin-about.js"></script>
+  <!-- 4. Script chung: vẽ header, footer, chuyển tab, sản phẩm, liên hệ -->
+  <script src="script.js"></script>
+  <!-- 5. Khởi tạo tab Tin tức và tab Giới thiệu -->
+  <script>
+    initAdminNews(document.getElementById('tab-news'));
+    initAdminAbout(document.getElementById('tab-about'));   // [MỚI]
+  </script>
+</body>
+</html>

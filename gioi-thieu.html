@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mangreen - Giới thiệu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Thanh liên hệ + menu (script.js tự vẽ) -->
+  <div id="site-header"></div>
+
+  <main>
+    <section class="tieu-de-trang"><div class="khung">
+      <h1>Giới thiệu</h1>
+    </div></section>
+
+    <!-- Phần mở đầu + số liệu (giữ nguyên như cũ) -->
+    <section class="khoi"><div class="khung">
+      <p class="mo-ta">Mangreen bán những món đồ dùng hằng ngày giúp giảm rác thải nhựa. Chúng tôi phục vụ cả khách cá nhân lẫn doanh nghiệp, cửa hàng và đơn quà tặng.</p>
+      <div class="so-lieu">
+        <div><strong>500</strong><span>khách hàng</span></div>
+        <div><strong>5</strong><span>sản phẩm</span></div>
+        <div><strong>24</strong><span>giờ phản hồi</span></div>
+      </div>
+    </div></section>
+
+    <!-- 2 cột: trái = công ty, phải = sản phẩm. about.js tự đổ khối vào 2 thẻ có id -->
+    <section class="khoi xen gt-trang"><div class="khung">
+      <div class="gt-luoi">
+        <div class="gt-cot">
+          <h2 class="gt-cot-tieu gt-an tu-trai">Về công ty</h2>
+          <div id="company-blocks"><p class="blocks-empty">Đang tải...</p></div>
+        </div>
+        <div class="gt-cot">
+          <h2 class="gt-cot-tieu gt-an tu-phai">Về sản phẩm</h2>
+          <div id="product-blocks"><p class="blocks-empty">Đang tải...</p></div>
+        </div>
+      </div>
+    </div></section>
+  </main>
+
+  <!-- Footer (script.js tự vẽ) -->
+  <div id="site-footer"></div>
+
+  <!-- Khung xem ảnh phóng to (about.js dùng các id này, không đổi tên) -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button type="button" class="lb-btn lb-close" id="lb-close" aria-label="Đóng">✕</button>
+    <button type="button" class="lb-btn lb-prev" id="lb-prev" aria-label="Ảnh trước">‹</button>
+    <img id="lb-img" alt="">
+    <button type="button" class="lb-btn lb-next" id="lb-next" aria-label="Ảnh sau">›</button>
+    <span class="lb-count" id="lb-count"></span>
+  </div>
+
+  <!-- Thứ tự nạp script rất quan trọng, không đổi chỗ -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script> <!-- 1. thư viện Supabase -->
+  <script src="supabase.js"></script>   <!-- 2. kết nối Supabase (getBlocks, escapeHtml...) -->
+  <script src="script.js"></script>     <!-- 3. header, footer -->
+  <script src="about.js"></script>      <!-- 4. vẽ 2 cột + hiệu ứng -->
+</body>
+</html>
